@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { chapters } from '../data/chapters';
+const base = import.meta.env.BASE_URL;
+---
+<BaseLayout title="I QUIT. And That's Okay. — Hrutivik More" description="A free book about knowing what to let go of, and what is worth holding on to.">
+  <section class="hero">
+    <p class="eyebrow">A BOOK BY HRUTIVIK MORE</p>
+    <h1>I QUIT.</h1>
+    <p class="subtitle">And That's Okay.</p>
+    <p class="byline">Knowing what to let go of, and what is worth holding on to.</p>
+    <p class="tagline">Quit what is breaking you. Never quit on who you can become.</p>
+  </section>
+  <main class="wrap">
+    <section class="intro">
+      <p class="eyebrow">A BEGINNING THAT LOOKS LIKE AN ENDING</p>
+      <h2>For the days when trying harder isn't the answer.</h2>
+      <p>This book is about the things we keep carrying long after they have stopped helping us: expectations, one-sided effort, comparison, old versions of ourselves and the pressure to have everything figured out.</p>
+      <p>It is not a guide to giving up. It is an invitation to choose more carefully what deserves your energy.</p>
+      <button class="theme-button" type="button" data-theme-toggle>TOGGLE READING THEME</button>
+    </section>
+    <section class="contents" id="contents">
+      <p class="eyebrow">THE BOOK</p>
+      <h2>Contents</h2>
+      <div class="chapter-list">
+        {chapters.map((chapter) => (
+          <a class="chapter-link" href={base + 'chapters/' + chapter.slug + '/'}>
+            <span class="number">{chapter.slug}</span>
+            <span><small>{chapter.part}</small><strong>{chapter.title}</strong></span>
+            <span class="arrow">↗</span>
+          </a>
+        ))}
+      </div>
+    </section>
+    <section class="about" id="about">
+      <p class="eyebrow">A NOTE FROM THE AUTHOR</p>
+      <h2>This is not a book about quitting on life.</h2>
+      <p>It is about recognising the difference between persistence and self-abandonment. Some things deserve patience, honest conversations and another attempt. Other things need a boundary, a goodbye or simply the courage to stop carrying them.</p>
+      <p>Take these pages slowly. Keep what helps. Question what does not. And remember that you are allowed to begin again.</p>
+      <p><strong>— Hrutivik More</strong></p>
+    </section>
+  </main>
+</BaseLayout>
