@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { chapters } from '../../data/chapters';
+export function getStaticPaths() {
+  return chapters.map((chapter) => ({ params: { slug: chapter.slug }, props: { chapter } }));
+}
+const { chapter } = Astro.props;
+const index = chapters.findIndex((item) => item.slug === chapter.slug);
+const previous = chapters[index - 1];
+const next = chapters[index + 1];
+const base = import.meta.env.BASE_URL;
+---
+<BaseLayout title={chapter.title + ' — I QUIT. And That’s Okay.'} description={chapter.opening}>
+  <section class="reading-hero">
+    <p class="part">{chapter.part}</p>
+    <h1>{chapter.title}</h1>
+    <p class="opening">{chapter.opening}</p>
+  </section>
+  <main class="reader">
+    {chapter.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    <section class="reflection">
+      <h2>A moment to sit with</h2>
+      <ul>{chapter.reflection.map((question) => <li>{question}</li>)}</ul>
+    </section>
+    <p class="closing">{chapter.closing}</p>
+    <nav class="chapter-nav" aria-label="Chapter navigation">
+      {previous ? <a href={base + 'chapters/' + previous.slug + '/'}>← Previous chapter<br/><strong>{previous.title}</strong></a> : <a href={base}>← Back to contents</a>}
+      {next ? <a href={base + 'chapters/' + next.slug + '/'}>Next chapter →<br/><strong>{next.title}</strong></a> : <a href={base}>Return to the beginning ↑</a>}
+    </nav>
+    <a class="back-link" href={base + '#contents'}>← All chapters</a>
+  </main>
+</BaseLayout>
