@@ -1,0 +1,41 @@
+---
+import '../styles/global.css';
+const { title = "I QUIT. And That's Okay.", description = "A free book by Hrutivik More." } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f5f1e9" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href={base}>I QUIT.</a>
+      <nav aria-label="Main navigation">
+        <a href={base + '#contents'}>CONTENTS</a>
+        <a href={base + '#about'}>ABOUT</a>
+      </nav>
+    </header>
+    <slot />
+    <footer class="site-footer">
+      <p>I QUIT. And That's Okay.</p>
+      <span>Written by Hrutivik More · Read slowly. Be kind to yourself.</span>
+    </footer>
+    <script is:inline>
+      const toggle = document.querySelector('[data-theme-toggle]');
+      if (toggle) {
+        const saved = localStorage.getItem('iquit-theme');
+        if (saved === 'dark') document.documentElement.dataset.theme = 'dark';
+        toggle.addEventListener('click', () => {
+          const dark = document.documentElement.dataset.theme !== 'dark';
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+          localStorage.setItem('iquit-theme', dark ? 'dark' : 'light');
+        });
+      }
+    </script>
+  </body>
+</html>
